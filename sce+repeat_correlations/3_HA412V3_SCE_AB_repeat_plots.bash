@@ -29,6 +29,9 @@ master <- read.csv(fout, header = TRUE)
 # check column names
 names(master)
 
+# flip comp_val
+
+
 ###################################
  #Plot boxplot of significant factors for each SCEs and AB
 
@@ -47,7 +50,7 @@ ggsave("frac_gene_by_sce_presence_boxplot_2Mbp_5Mbpmask.pdf", boxplot_sce_ltr)
 # warnings just about masked windows
 
 # A/B compartments
-boxplot_sce_ltr <- ggplot(master, aes(x = sce_present, y = comp_val)) +
+boxplot_sce_ltr <- ggplot(master, aes(x = sce_present, y = -comp_val)) +
   geom_boxplot(outlier.shape = NA, width = 0.5) +
   geom_jitter(width = 0.15, alpha = 0.4, size = 0.8) +
   stat_summary(fun = mean, geom = "point", shape = 18, size = 3, color = "red") +
@@ -68,7 +71,7 @@ ggsave("LTR_by_sce_presence_boxplot_2Mbp_5Mbpmask.pdf", boxplot_sce_ltr)
 
 #---------------
 # SCE count/AB compartment
-boxplot_sce_ltr <- ggplot(master, aes(x = sce_count, y = comp_val)) +
+boxplot_sce_ltr <- ggplot(master, aes(x = sce_count, y = -comp_val)) +
   geom_boxplot(outlier.shape = NA, width = 0.5) +
   geom_jitter(width = 0.15, alpha = 0.4, size = 0.8) +
   stat_summary(fun = mean, geom = "point", shape = 18, size = 3, color = "red") +
